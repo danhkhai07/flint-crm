@@ -1,0 +1,330 @@
+{
+  "modules": [
+    "crm"
+  ],
+  "brand": {
+    "name": "Flint CRM",
+    "tagline": "Khách hàng, cơ hội và lịch chăm sóc",
+    "accent": "#0b7a6b",
+    "logo": "/flint.svg"
+  },
+  "layout": "side",
+  "company": {
+    "name": "Công ty TNHH Hoàn thiện Flint Demo",
+    "address": "128 Nguyễn Trãi, Thanh Xuân, Hà Nội",
+    "phone": "0900 000 000",
+    "taxCode": "0100000000",
+    "bank": "Ngân hàng Demo · 0000 0000 0000"
+  },
+  "labels": {
+    "item": "Sản phẩm & dịch vụ",
+    "itemShort": "sản phẩm",
+    "warehouse": "Kho",
+    "supplier": "Nhà cung cấp",
+    "customer": "Khách hàng",
+    "quote": "Báo giá",
+    "order": "Đơn hàng",
+    "invoice": "Hóa đơn",
+    "return": "Trả hàng",
+    "shipment": "Giao hàng",
+    "priceBook": "Bảng giá",
+    "fee": "Phí khác",
+    "deal": "Cơ hội",
+    "task": "Việc hẹn"
+  },
+  "currency": {
+    "code": "VND",
+    "symbol": "₫",
+    "decimals": 0
+  },
+  "quantityDecimals": 2,
+  "utcOffsetMinutes": 420,
+  "units": [
+    "Cái",
+    "Bộ",
+    "Gói",
+    "Lần",
+    "m²",
+    "Điểm",
+    "Hộp",
+    "Thùng",
+    "Cuộn",
+    "Mét"
+  ],
+  "numbering": {
+    "quote": "BG",
+    "order": "DH",
+    "collect": "PT",
+    "refund": "PC",
+    "return": "TR",
+    "shipment": "VD",
+    "customer": "KH",
+    "receipt": "PN",
+    "issue": "PX",
+    "transfer": "CK",
+    "count": "KK",
+    "supplier_return": "TH",
+    "item": "SP",
+    "supplier": "NCC",
+    "warehouse": "K",
+    "shift": "CA",
+    "deal": "CH"
+  },
+  "customerGroups": [
+    {
+      "id": "retail",
+      "label": "Khách lẻ",
+      "discount": 0
+    },
+    {
+      "id": "contractor",
+      "label": "Thầu công trình",
+      "discount": 3
+    },
+    {
+      "id": "dealer",
+      "label": "Đại lý",
+      "discount": 7
+    }
+  ],
+  "walkInCustomer": "KH0007",
+  "categoryIcons": {},
+  "salespeople": [
+    "Minh Anh",
+    "Quốc Bảo",
+    "Thu Hà"
+  ],
+  "channels": [
+    "Cửa hàng",
+    "Điện thoại",
+    "Zalo",
+    "Facebook",
+    "Website"
+  ],
+  "returnReasons": [
+    "Hàng lỗi",
+    "Giao nhầm hàng",
+    "Khách mua thừa",
+    "Khách đổi ý"
+  ],
+  "failedDeliveryReason": "Giao không thành công",
+  "carriers": [
+    "Tự giao",
+    "GHTK",
+    "GHN",
+    "Viettel Post",
+    "Chành xe"
+  ],
+  "priceRounding": 100,
+  "taxRates": [
+    0,
+    5,
+    8,
+    10
+  ],
+  "defaultTaxRate": 0,
+  "defaultTermDays": 0,
+  "quoteValidDays": 15,
+  "quoteTerms": "Giá áp dụng cho số lượng nêu trên. Bắt đầu trong 3 ngày làm việc kể từ khi khách xác nhận.",
+  "creditLimit": "warn",
+  "showProfit": true,
+  "warehousePages": false,
+  "saleIssueReason": "sale",
+  "issueReasons": [
+    {
+      "id": "sale",
+      "label": "Xuất bán"
+    },
+    {
+      "id": "internal",
+      "label": "Xuất dùng nội bộ"
+    },
+    {
+      "id": "production",
+      "label": "Xuất sản xuất / công trình"
+    },
+    {
+      "id": "damage",
+      "label": "Xuất hủy"
+    },
+    {
+      "id": "other",
+      "label": "Khác"
+    }
+  ],
+  "paymentMethods": [
+    "Tiền mặt",
+    "Chuyển khoản",
+    "Quẹt thẻ"
+  ],
+  "transferMethod": "Chuyển khoản",
+  "transfer": {
+    "bin": "970436",
+    "account": "0000000000",
+    "name": "FLINT DEMO"
+  },
+  "shifts": "optional",
+  "itemFields": [],
+  "allowNegativeStock": false,
+  "demo": {
+    "enabled": true,
+    "seed": "demo.json",
+    "users": [
+      [
+        "chu",
+        "Anh Dũng",
+        "owner"
+      ],
+      [
+        "quanly",
+        "Hoàng Lan",
+        "manager"
+      ],
+      [
+        "minhanh",
+        "Minh Anh",
+        "sales"
+      ],
+      [
+        "quocbao",
+        "Quốc Bảo",
+        "sales"
+      ],
+      [
+        "thuha",
+        "Thu Hà",
+        "sales"
+      ]
+    ]
+  },
+  "pos": false,
+  "pipeline": [
+    {
+      "id": "new",
+      "label": "Mới tiếp nhận",
+      "chance": 10,
+      "days": 2,
+      "auto": ""
+    },
+    {
+      "id": "talk",
+      "label": "Tìm hiểu nhu cầu",
+      "chance": 30,
+      "days": 7,
+      "auto": ""
+    },
+    {
+      "id": "quote",
+      "label": "Đã báo giá",
+      "chance": 50,
+      "days": 7,
+      "auto": "quote"
+    },
+    {
+      "id": "deal",
+      "label": "Đang chốt",
+      "chance": 80,
+      "days": 5,
+      "auto": ""
+    }
+  ],
+  "sources": [
+    "Facebook",
+    "Zalo",
+    "Website",
+    "Google",
+    "Giới thiệu",
+    "Khách cũ",
+    "Đến cửa hàng"
+  ],
+  "lostReasons": [
+    "Giá cao",
+    "Chọn bên khác",
+    "Dời kế hoạch",
+    "Không liên lạc được"
+  ],
+  "outcomes": [
+    "Nghe máy",
+    "Không nghe máy",
+    "Hẹn gọi lại",
+    "Quan tâm",
+    "Đang cân nhắc",
+    "Không quan tâm"
+  ],
+  "tags": [
+    "VIP",
+    "Thầu",
+    "Đại lý",
+    "Mua định kỳ",
+    "Cần xuất hóa đơn"
+  ],
+  "sleepDays": 60,
+  "carePlans": [
+    {
+      "id": "after-sale",
+      "label": "Sau khi chốt",
+      "when": "won",
+      "steps": [
+        {
+          "days": 1,
+          "kind": "message",
+          "title": "Hỏi khách đã ổn chưa"
+        },
+        {
+          "days": 7,
+          "kind": "call",
+          "title": "Gọi hỏi khách dùng thế nào"
+        },
+        {
+          "days": 30,
+          "kind": "call",
+          "title": "Hỏi nhu cầu mới"
+        }
+      ]
+    },
+    {
+      "id": "warm-up",
+      "label": "Đánh thức khách cũ",
+      "when": "manual",
+      "steps": [
+        {
+          "days": 0,
+          "kind": "message",
+          "title": "Gửi ưu đãi cho khách cũ"
+        },
+        {
+          "days": 3,
+          "kind": "call",
+          "title": "Gọi hỏi khách đã xem ưu đãi chưa"
+        },
+        {
+          "days": 14,
+          "kind": "call",
+          "title": "Gọi lại lần cuối"
+        }
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "id": "hello",
+      "label": "Chào khách mới",
+      "body": "Chào {khach}, em là {nhanvien} bên {congty}. Em nhận được thông tin mình cần tư vấn, em gọi cho mình lúc nào thì tiện ạ?"
+    },
+    {
+      "id": "quote",
+      "label": "Nhắc báo giá",
+      "body": "Chào {khach}, em gửi báo giá hôm trước, không biết mình đã xem chưa ạ? Cần chỉnh số lượng hay loại hàng thì mình nhắn em nhé. {nhanvien}, {congty}."
+    },
+    {
+      "id": "thanks",
+      "label": "Cảm ơn sau khi mua",
+      "body": "{congty} cảm ơn {khach} đã tin tưởng. Có vấn đề gì mình cứ nhắn em, em xử lý ngay ạ. {nhanvien}."
+    }
+  ],
+  "intake": {
+    "assign": "rotate",
+    "callMinutes": 15,
+    "source": "Website"
+  }
+}
