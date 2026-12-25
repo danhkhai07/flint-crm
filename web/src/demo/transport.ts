@@ -50,7 +50,7 @@ function bridge(db: Database) {
     } } satisfies Bridge };
 }
 
-const STORES: Record<string, string> = { kho: 'flint-kho:', banhang: 'flint-ban-hang:v4:', crm: 'flint-crm:v2:', gara: 'flint-gara:v2:' };
+const STORES: Record<string, string> = { kho: 'flint-kho:', banhang: 'flint-ban-hang:v4:', crm: 'flint-crm:v2:', gara: 'flint-gara:v3:' };
 
 async function boot() {
   const go = new Go();
@@ -79,13 +79,16 @@ async function boot() {
 }
 
 let ready: ReturnType<typeof boot> | undefined;
+// The garage in one tab and its booking page in another share the stored copy: when one saves, the others read it again.
+const tabs = 'BroadcastChannel' in window ? new BroadcastChannel('flint-demo' + BASE) : null;
+if (tabs) tabs.onmessage = () => { ready = undefined; window.dispatchEvent(new Event('flint-changed')); };
 let last: Promise<void> = Promise.resolve();
 
 export async function send(path: string, method: string, data: unknown, key: string): Promise<Reply> {
   try {
     const { program, persist } = await (ready ??= boot());
     const out = program.handle(method, path, data === undefined ? '' : JSON.stringify(data), key, demoRole());
-    if (method !== 'GET') await (last = last.then(persist)); // one save at a time, the newest copy last
+    if (method !== 'GET') await (last = last.then(persist).then(() => tabs?.postMessage('saved'))); // one save at a time, the newest copy last
     return { status: out.status, body: out.type.includes('json') ? JSON.parse(out.body) : out.body };
   } catch (error) {
     console.error(error);

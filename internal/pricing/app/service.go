@@ -155,14 +155,16 @@ func (s *Service) TooLow(ctx context.Context, in sales.DocInput, current *sellin
 	if err != nil {
 		return false, err
 	}
-	book, cfg, agreed := domain.For(books, customer), s.Config.Get(), map[string]float64{}
+	book, cfg, agreed := domain.For(books, customer), s.Config.Get(), map[string]struct{ qty, worth float64 }{}
 	if current != nil {
 		share := 1.0 // a discount on the whole order counts for each of its goods
 		if current.Subtotal > 0 {
 			share = 1 - float64(current.Discount)/float64(current.Subtotal)
 		}
 		for _, l := range current.Lines {
-			agreed[l.ItemID] = float64(l.UnitPrice) * (1 - l.DiscountPct/100) * share
+			a := agreed[l.ItemID]
+			a.qty, a.worth = a.qty+l.Qty, a.worth+l.Qty*float64(l.UnitPrice)*(1-l.DiscountPct/100)*share
+			agreed[l.ItemID] = a
 		}
 	}
 	lines := []domain.Line{}
@@ -179,8 +181,9 @@ func (s *Service) TooLow(ctx context.Context, in sales.DocInput, current *sellin
 			return false, nil
 		}
 		line := domain.Line{Qty: qty, Asked: kernel.Round(qty * l.UnitPrice.Float() * (1 - l.DiscountPct.Float()/100)), Offer: domain.Offer(item, book, customer, cfg)}
-		if before, ok := agreed[l.ItemID]; ok {
-			line.Agreed = &before
+		if a := agreed[l.ItemID]; a.qty > 0 {
+			line.Agreed, line.AgreedQty = a.worth/a.qty, min(qty, a.qty)
+			agreed[l.ItemID] = struct{ qty, worth float64 }{a.qty - line.AgreedQty, line.Agreed * (a.qty - line.AgreedQty)}
 		}
 		lines = append(lines, line)
 	}

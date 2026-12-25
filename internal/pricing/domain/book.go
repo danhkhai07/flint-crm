@@ -79,24 +79,23 @@ func Offer(i Item, b *Book, c *Customer, cfg *config.Config) float64 {
 
 // Line is one line of an order as a seller wants to write it, next to what it could cost.
 type Line struct {
-	Qty    float64
-	Asked  int64    // the amount on the line
-	Offer  float64  // for one unit, see Offer
-	Agreed *float64 // for one unit, when the order already said so before this change
+	Qty       float64
+	Asked     int64   // the amount on the line
+	Offer     float64 // for one unit, see Offer
+	Agreed    float64 // for one unit, when the order already said so before this change
+	AgreedQty float64 // how many units it said so for
 }
 
 // TooLow reports whether a seller who may give at most maxDiscount percent asks too little. What an order already
-// said was settled before, so the same goods may stay at that price.
+// said was settled before, so as many of the same goods may stay at that price; more of them are looked at again.
 func TooLow(lines []Line, discount int64, maxDiscount float64) bool {
 	var lowest, settled float64
 	asked := -discount
 	for _, l := range lines {
 		own := l.Offer * (1 - maxDiscount/100)
 		lowest += own * l.Qty
-		if l.Agreed != nil {
-			own = *l.Agreed
-		}
-		settled += own * l.Qty
+		same := min(l.Qty, l.AgreedQty)
+		settled += l.Agreed*same + own*(l.Qty-same)
 		asked += l.Asked
 	}
 	return float64(asked) < min(lowest, settled)-float64(len(lines)) // rounding may cost one đồng for each line

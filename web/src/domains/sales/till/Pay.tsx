@@ -11,9 +11,9 @@ import type { Bill } from './bill';
 const cashOptions = (total: number) => [...new Set([10e3, 50e3, 100e3, 200e3, 500e3].map((s) => Math.ceil(total / s) * s))].filter((v) => v > total).sort((a, b) => a - b).slice(0, 3);
 
 // What the customer pays now. kind: sale (the rest becomes debt), cod (the rest is collected on delivery), order (deposit)
-export type PayKind = 'sale' | 'cod' | 'order';
+export type Kind = 'sale' | 'cod' | 'order';
 export type PayState = ReturnType<typeof payState>;
-export function payState(bill: Bill, due: number, kind: PayKind, customer: CustomerRow | undefined, isWalkIn: boolean, config: App) {
+export function payState(bill: Bill, due: number, kind: Kind, customer: CustomerRow | undefined, isWalkIn: boolean, config: App) {
   const cashMethod = config.paymentMethods[0] ?? ''; const method = bill.method || cashMethod; const cash = method === cashMethod; const split = bill.split;
   const debt = kind === 'sale' && method === 'debt' && !split; const code = 'TT' + bill.req.slice(0, 6).toUpperCase();
   const noncash = split ? config.paymentMethods.slice(1).reduce((s, m) => s + (split[m] ?? 0), 0) : 0;
@@ -32,7 +32,7 @@ function TransferCode({ config, amount, code }: { config: App; amount: number; c
     <figcaption><b>{BANKS.find(([b]) => b === bin)?.[1]}</b><span>{account}</span><span>{name}</span><span>Nội dung {code}</span></figcaption></figure>;
 }
 
-export function Pay({ pay, due, kind, config, isWalkIn, customer, onChange }: { pay: PayState; due: number; kind: PayKind; config: App; isWalkIn: boolean; customer: CustomerRow | undefined; onChange: (change: Partial<Bill>) => void }) {
+export function Pay({ pay, due, kind, config, isWalkIn, customer, onChange }: { pay: PayState; due: number; kind: Kind; config: App; isWalkIn: boolean; customer: CustomerRow | undefined; onChange: (change: Partial<Bill>) => void }) {
   const { split } = pay; const methods = [...config.paymentMethods.map((m) => [m, m] as const), ...(kind === 'sale' && !isWalkIn ? [['debt', 'Ghi nợ'] as const] : [])];
   const transfer = pay.list.find((p) => p.method === config.transferMethod)?.amount ?? 0;
   return <div className="pay">

@@ -411,7 +411,8 @@ func (c *CRM) paper(ctx context.Context, a *access.Action) error {
 			return err
 		}
 	}
-	if about(a, "quotes") && strings.HasSuffix(a.Path, "/reopen") {
+	// The sale that won the deal is off: a quote or an order that is opened again, or an order that is cancelled.
+	if strings.HasSuffix(a.Path, "/reopen") || about(a, "orders") && strings.HasSuffix(a.Path, "/cancel") {
 		if err := c.AnswerTakenBack(ctx, view.ID); err != nil {
 			return err
 		}

@@ -22,7 +22,7 @@ import { books as bookList } from '../../pricing/api';
 import { customers as customerList, order, saveDoc, sellable } from '../api';
 import type { Bill as PrintedBill, Cash } from '../print';
 import type { Bill, BillLine, BillType, Change, Settings, Ship } from './bill';
-import type { DoneProps, PayKind } from './Pay';
+import type { DoneProps, Kind } from './Pay';
 
 function useNarrow() {
   const q = useMemo(() => window.matchMedia('(max-width: 820px)'), []); const [on, setOn] = useState(q.matches);
@@ -67,7 +67,7 @@ export default function TillPage({ config, toast }: PageProps) {
   const short = checkStock && lines.some((l) => l.item !== undefined && Number(l.qty) > l.item.qty);
   const noAddress = bill.ship && !(bill.ship.recipient.trim() && bill.ship.phone.trim() && bill.ship.address.trim());
   const ready = lines.length > 0 && !short && !noAddress && lines.every((l) => Number(l.qty) > 0) && Boolean(customer ?? walkIn);
-  const isWalkIn = !customer || customer.id === walkIn?.id; const kind: PayKind = isOrder ? 'order' : bill.ship?.cod ? 'cod' : 'sale'; const pay = payState(bill, sum.due, kind, customer, isWalkIn, config);
+  const isWalkIn = !customer || customer.id === walkIn?.id; const kind: Kind = isOrder ? 'order' : bill.ship?.cod ? 'cod' : 'sale'; const pay = payState(bill, sum.due, kind, customer, isWalkIn, config);
   const patch = (fn: Change) => setBills((all) => all.map((b) => b.key === bill.key ? { ...b, ...fn(b) } : b));
   const setLine = (id: string, change: Partial<BillLine>) => patch((b) => ({ lines: b.lines.map((l) => l.item_id === id ? { ...l, ...change } : l) }));
   const remove = (id: string) => patch((b) => ({ lines: b.lines.filter((l) => l.item_id !== id) }));

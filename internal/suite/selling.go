@@ -57,7 +57,7 @@ func (s *Suite) addSelling(ctx context.Context, file []byte) (err error) {
 	if err := s.addAccess(ctx, file, policy, definitions); err != nil {
 		return err
 	}
-	s.settings.Guards = append(s.settings.Guards, m.keepGroups)
+	s.settings.Guards = append(s.settings.Guards, m.keepGroups, m.Shifts.KeepCash)
 	lists := &importing.Service{Stock: s.Inventory, Sales: m.Sales, Config: s.Config}
 	if s.CRM != nil {
 		s.settings.Guards, lists.Extra = append(s.settings.Guards, s.CRM.keepSteps), s.CRM.importProfile
@@ -201,6 +201,9 @@ func (m *Selling) check(ctx context.Context, a *access.Action) (err error) {
 	may := func(rule string) bool { return access.May(a.Person, rule) }
 	saves := !a.Step && (a.Method == "POST" || a.Method == "PUT")
 
+	if err := checkPaid(ctx, m.suite.DB, a); err != nil {
+		return err
+	}
 	if about(a, "documents") && a.Step && strings.HasSuffix(a.Path, "/cancel") { // the goods of an order
 		order, err := m.Sales.OrderOfIssue(ctx, a.ID)
 		if err != nil {

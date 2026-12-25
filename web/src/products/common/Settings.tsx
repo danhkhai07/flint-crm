@@ -6,20 +6,18 @@ import { asset } from '../../shared/site';
 import { Field, MoneyInput, PageHead } from '../../kit/ui';
 import type { PageProps } from '../../kit/ui';
 import type { App, Group } from '../../shared/types.gen';
-import { backupFile, backups, backUpNow, resetDemo } from '../../domains/access/api';
+import { backupFile, backupSize, backups, backUpNow, resetDemo } from '../../domains/access/api';
 import type { ReactNode } from 'react';
 import { BANKS } from '../../domains/sales/transfer';
+import { logoFile } from '../../domains/access/logo';
 import { Section, Words, type Change, type SectionBase } from '../../domains/access/Section';
 
-export async function logoFile(file: File) {
-  if (file.type === 'image/svg+xml') { const text = await file.text(); return 'data:image/svg+xml;base64,' + btoa(String.fromCharCode(...new TextEncoder().encode(text))); }
-  const b = await createImageBitmap(file); const s = Math.min(1, 480 / Math.max(b.width, b.height)); const c = Object.assign(document.createElement('canvas'), { width: Math.round(b.width * s), height: Math.round(b.height * s) }); c.getContext('2d')!.drawImage(b, 0, 0, c.width, c.height); return c.toDataURL('image/png');
-}
+export { logoFile };
 export function Backups({ toast }: Pick<PageProps, 'toast'>) {
   const { data, error, reload } = useApi(backups); const [busy, setBusy] = useState(false);
   async function now() { setBusy(true); try { await backUpNow(); reload(); toast('Đã sao lưu.'); } catch (e) { toast(message(e), 'error'); } finally { setBusy(false); } }
   return <section className="setting"><h2>Sao lưu</h2><p className="muted">Máy chủ tự sao lưu mỗi ngày và kiểm tra bản sao đọc được. Nên tải một bản về máy khác mỗi tuần.</p>{error && <p className="form-error">{error}</p>}
-    <ul className="rows">{data?.slice(0, 7).map((b) => <li key={b.name}><div className="row"><div>{fmtDateTime(b.at)}<small>{(b.size / 1048576).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} MB</small></div><a href={asset(backupFile(b.name))} download>Tải về</a></div></li>)}</ul>
+    <ul className="rows">{data?.slice(0, 7).map((b) => <li key={b.name}><div className="row"><div>{fmtDateTime(b.at)}<small>{backupSize(b.size)}</small></div><a href={asset(backupFile(b.name))} download>Tải về</a></div></li>)}</ul>
     <div className="page-actions"><button className="button" disabled={busy} onClick={now}>{busy ? 'Đang sao lưu…' : 'Sao lưu ngay'}</button></div></section>;
 }
 

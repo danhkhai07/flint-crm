@@ -23,6 +23,7 @@ export type Segment = 'lead' | 'buying' | 'sleeping';
 
 export interface App {
   modules: string[];
+  accounts: boolean;
   brand: Brand;
   labels: Labels;
   currency: Currency;
@@ -80,6 +81,7 @@ export interface App {
   openFrom: number;
   openTo: number;
   deliverTerms: string;
+  booking: Booking;
   demo: DemoFlags;
   roles: Option[];
   auth: Auth;
@@ -1224,6 +1226,15 @@ export interface Make {
   models: string[];
 }
 
+export interface Booking {
+  on: boolean;
+  days: number;
+  notice: number;
+  atOnce: number;
+  closed: number[];
+  note: string;
+}
+
 export interface DemoFlags {
   enabled: boolean;
   local: boolean;
@@ -1597,6 +1608,7 @@ export interface Move {
   kind: string;
   amount: number;
   reason: string;
+  method: string;
   at: string;
 }
 

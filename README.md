@@ -15,22 +15,28 @@ make            # build giao diện và máy chủ, ra bin/flint
 ./bin/flint     # http://127.0.0.1:5240, cấu hình configs/crm
 make test       # test Go, kiểm tra kiểu TypeScript
 make demo       # bản demo tĩnh cho Cloudflare Pages, ra web/dist-demo
+deploy/release.sh   # gói cài đặt cho máy chủ của khách, ra release/
 ```
+
+Cài lên máy chủ của khách, đăng nhập lần đầu, HTTPS, sao lưu, nâng cấp: xem [docs/HUONG-DAN-CAI-DAT.md](docs/HUONG-DAN-CAI-DAT.md).
 
 | Biến môi trường | Ý nghĩa |
 | --- | --- |
 | `HOST`, `PORT` | Địa chỉ và cổng (mặc định 127.0.0.1, 5240) |
 | `FLINT_CONFIG` | File cấu hình của khách (mặc định `configs/crm/config.json`) |
 | `FLINT_DB` | File SQLite (mặc định `flint.sqlite`). File của bản JavaScript trước đây mở được luôn, nhớ sao lưu trước |
-| `FLINT_BASE` | Đặt trang ở một đường dẫn con, ví dụ `/crm` |
 | `FLINT_TRUST_PROXY=1` | Khi chạy sau Caddy, Nginx hoặc Cloudflare Tunnel |
-| `FLINT_BACKUPS`, `FLINT_BACKUP_KEEP` | Thư mục sao lưu mỗi ngày và số bản giữ lại (mặc định 14). `off` để tắt |
+| `FLINT_BASE` | Đặt trang ở một đường dẫn con, ví dụ `/kho` |
+| `FLINT_COOKIE` | Tên cookie đăng nhập. Đặt khác nhau khi nhiều bản chạy chung một địa chỉ |
+| `FLINT_BACKUPS`, `FLINT_BACKUP_KEEP` | Thư mục sao lưu và số bản giữ lại (mặc định 14). `off` để tắt |
+| `FLINT_BACKUP_HOOK` | Chương trình nhận đường dẫn của mỗi bản sao lưu mới, để chép sang máy khác |
+| `FLINT_BACKUP_DAILY=0` | Không tự sao lưu mỗi ngày, khi đã có lịch bên ngoài |
 | `FLINT_DEMO=0` | Tắt dữ liệu mẫu |
 | `FLINT_FRAME_ANCESTORS` | Các trang được nhúng ứng dụng trong iframe |
 
-`GET /healthz` cho biết máy chủ và dữ liệu có sẵn sàng không.
+Lần đầu mở trang, nhập mã thiết lập mà máy chủ in ra để tạo tài khoản chủ. `flint help` liệt kê các lệnh sao lưu, khôi phục, đặt lại mật khẩu.
 
-Lần đầu mở trang, nhập mã thiết lập mà máy chủ in ra để tạo tài khoản chủ. Quên mật khẩu: `./bin/flint password <tên đăng nhập>`. Sao lưu ngay: `./bin/flint backup`. Khôi phục: `./bin/flint restore <file>` khi máy chủ đã dừng.
+`GET /healthz` cho biết máy chủ và dữ liệu có sẵn sàng không.
 
 ## Khách mới
 

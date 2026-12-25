@@ -108,7 +108,11 @@ func (d *Doc) Price(terms []LineTerms, discount, taxRate, fee kernel.Num, rates 
 		if err != nil {
 			return err
 		}
-		line := Line{t.ItemID, qty, price, pct, kernel.Round(qty * float64(price) * (1 - pct/100)), note}
+		amount, err := kernel.Worth(qty*float64(price)*(1-pct/100), t.Code)
+		if err != nil {
+			return err
+		}
+		line := Line{t.ItemID, qty, price, pct, amount, note}
 		d.Lines, d.Subtotal = append(d.Lines, line), d.Subtotal+line.Amount
 	}
 	var err error
